@@ -962,12 +962,24 @@ function AppContent() {
                     stay, even when I don't say them out loud.
                   </p>
                   <p>
+                    Saying you are my life doesn't mean I have no life without you. It means that when you are with me, my life is full of you.
+                  </p>
+                  <p>
+                    Someone once wrote, "Whatever path we take, life is hard anyway. So be with someone you would be happy to see each morning, so when life gives you tangerines, you won't be afraid to face the bitter, sweet and sour mix life has to offer." Those aren't my words, but they say what I feel. For me, that person is you. Whenever your message comes, it lights up my day. Whenever I see your face, my sadness disappears. Whenever I'm with you, I forget time.
+                  </p>
+                  <p>
+                    I know how much you carry for everyone at home, and how strong you have had to be for so long. I'm not here to take that away from you. I just want you to know that with me, you never have to be strong alone. I know you are caught between your heart and the respect you have for your uncle and your family. I understand it, and I admire you for it. I am not writing this to pressure you into any decision. I don't want you to carry the weight of choosing right now.
+                  </p>
+                  <p>
+                    All I want is for you to feel loved and safe with me, without fear and without judgement. Whatever happens in the future, I will always want your happiness before mine. Even if our paths don't end in marriage, I will still love you, and I will never regret the time we had. Your smile matters more to me than anything, and I would never want to be the reason it fades.
+                  </p>
+                  <p>
                     There are a thousand things I could write, but perhaps
                     the simplest one is this: I'm really glad our paths
                     crossed.
                   </p>
                   <p className="paper-sign">
-                    For you, always. <span>♡</span>
+                    Your Aditya. <span>♡</span>
                   </p>
                 </article>
               </section>
