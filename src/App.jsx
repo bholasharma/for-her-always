@@ -576,10 +576,6 @@ function AppContent() {
           </div>
           <h3>{emptyTitle}</h3>
           <p>{emptyText}</p>
-          <span className="hint">
-            This space is ready whenever you are. Your uploads will appear
-            here as a little gallery.
-          </span>
         </div>
       );
     }
