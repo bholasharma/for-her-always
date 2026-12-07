@@ -900,9 +900,7 @@ function AppContent() {
                 )}
 
                 {renderGallery(
-                  sketches,
-                  "A gallery waiting for its first masterpiece",
-                  "The sketches will appear here in this private little gallery."
+                  sketches
                 )}
               </section>
             )}
