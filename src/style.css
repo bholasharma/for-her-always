@@ -1,0 +1,1053 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root{font-family:'DM Sans',sans-serif;color:#f1eff8;background:#080d20;font-synthesis:none;text-rendering:optimizeLegibility;font-weight:300;--muted:#a7a9c3;--lav:#c7b8f0;--gold:#e6d5b5;--line:rgba(210,205,244,.15)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 75% 15%,#1b2144 0%,#0c1229 38%,#080d20 78%);min-height:100vh}button{font:inherit;color:inherit;cursor:pointer}.app-shell{min-height:100vh;position:relative;overflow:hidden}.starscape{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.starscape .interactive-star{
+  position:absolute;
+  display:block;
+  padding:0;
+  margin:0;
+  min-width:0;
+  min-height:0;
+  border:0;
+  border-radius:50%;
+  background:#fff;
+  opacity:.55;
+  box-shadow:0 0 7px #d8d5ff;
+  cursor:pointer;
+  pointer-events:auto;
+  animation:twinkle 3.8s ease-in-out var(--twinkle-delay, 0s) infinite alternate;
+  transition:box-shadow .2s ease;
+}
+.starscape .interactive-star:hover{
+  opacity:1;
+  box-shadow:0 0 12px 3px rgba(225,216,255,.9);
+}
+.starscape .interactive-star:focus-visible{
+  outline:1px solid rgba(235,225,255,.9);
+  outline-offset:5px;
+}
+.starscape .interactive-star.is-shooting{
+  z-index:20;
+  animation:star-launch 2.6s cubic-bezier(.18,.62,.22,1) forwards;
+  pointer-events:none;
+  box-shadow:0 0 12px 4px rgba(255,255,255,.95);
+}
+.starscape .interactive-star.is-shooting::after{
+  content:"";
+  position:absolute;
+  width:105px;
+  height:2px;
+  right:2px;
+  top:50%;
+  transform:translateY(-50%) rotate(-35deg);
+  transform-origin:right center;
+  border-radius:50%;
+  background:linear-gradient(90deg,transparent,rgba(197,183,255,.2),rgba(255,255,255,.95));
+  box-shadow:0 0 10px rgba(213,198,255,.9);
+  pointer-events:none;
+  animation:star-trail 2.6s ease-out forwards;
+}
+@keyframes twinkle{from{opacity:.18;transform:scale(.7)}to{opacity:.85;transform:scale(1.3)}}
+@keyframes star-launch{
+  0%{transform:translate(0,0) scale(1);opacity:1}
+  12%{opacity:1;transform:translate(0,0) scale(1.7)}
+  100%{transform:translate(-220px,150px) scale(.25);opacity:0}
+}
+@keyframes star-trail{
+  0%{opacity:0;scale:.25}
+  15%{opacity:1;scale:1}
+  75%{opacity:.85;scale:1}
+  100%{opacity:0;scale:.2}
+}
+.intro-screen{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px}.intro-orbit{width:170px;height:170px;border:1px solid rgba(210,205,244,.23);border-radius:50%;display:grid;place-items:center;position:relative;margin-bottom:42px;box-shadow:0 0 75px rgba(164,145,229,.1)}.moon-glow{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;color:#eee6d7;background:radial-gradient(circle,rgba(231,222,202,.22),rgba(163,151,207,.04) 70%);filter:drop-shadow(0 0 25px rgba(229,218,255,.55))}.orbit-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#e5d7b8;box-shadow:0 0 12px #e5d7b8}.dot-one{top:17px;right:25px}.dot-two{bottom:24px;left:15px;width:5px;height:5px}.eyebrow{display:flex;align-items:center;gap:9px;color:#c5b7e9;letter-spacing:.2em;font-size:10px;font-weight:500}.intro-screen .eyebrow{justify-content:center}.intro-screen h1,.hero-copy h1,.section-heading h1{font-family:'Cormorant Garamond',serif;font-size:clamp(58px,9vw,108px);line-height:.88;font-weight:400;letter-spacing:-.04em;margin:17px 0 24px}.intro-screen h1 em,.hero-copy h1 em,.section-heading h1 em{color:#d8c9f2;font-weight:400}.intro-copy{color:#b5b5ce;line-height:1.9;font-size:14px}.primary-button{border:1px solid rgba(225,213,247,.35);background:linear-gradient(110deg,rgba(177,157,226,.23),rgba(205,191,231,.09));padding:13px 20px;border-radius:999px;display:inline-flex;align-items:center;gap:11px;margin-top:24px;transition:.25s;color:#f3eefb;font-size:12px;letter-spacing:.04em}.primary-button:hover{background:rgba(190,171,235,.28);transform:translateY(-2px);box-shadow:0 8px 30px #0004}.intro-foot{position:absolute;bottom:30px;color:#8588a8;letter-spacing:.22em;font-size:9px}
+.topbar{height:78px;position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,76px);border-bottom:1px solid var(--line);background:rgba(8,13,32,.6);backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:10px;background:none;border:0;font-family:'Cormorant Garamond',serif;font-size:22px}.brand i{color:#d8c9f2}.brand-moon{color:#e7d9bb}.desktop-nav{display:flex;gap:clamp(10px,2vw,27px)}.nav-link{background:none;border:0;color:#aaaac3;font-size:10px;letter-spacing:.03em;padding:10px 0;white-space:nowrap}.nav-link:hover,.nav-link.active{color:#f1e8ff}.nav-link.active{border-bottom:1px solid #c6b6e9}.mobile-menu,.mobile-nav{display:none}
+.content{position:relative;z-index:1;min-height:calc(100vh - 140px)}.hero-page{max-width:1250px;min-height:calc(100vh - 140px);margin:auto;padding:8vh 7vw 45px;display:grid;grid-template-columns:1fr 1fr;align-items:center;position:relative}.hero-copy{max-width:560px;z-index:2}.hero-copy h1{font-size:clamp(58px,7vw,91px);margin:25px 0}.lead{max-width:470px;color:#b4b5ce;line-height:1.95;font-size:14px}.signature{font-family:'Cormorant Garamond',serif;font-style:italic;color:#ded1f0;font-size:20px;margin-top:30px}.signature span{color:#e7c4d3}.text-button{border:0;background:none;color:#d7c9ef;padding:12px 0;display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.08em;margin-top:20px}.hero-art{height:510px;position:relative;display:grid;place-items:center}.hero-moon{width:210px;height:210px;border-radius:50%;display:grid;place-items:center;color:#e9dfc9;background:radial-gradient(circle,rgba(222,210,184,.2),rgba(177,163,211,.05) 65%,transparent 70%);filter:drop-shadow(0 0 36px rgba(223,211,246,.4));transform:rotate(-18deg)}.big-orbit{position:absolute;border:1px solid rgba(199,184,240,.19);border-radius:50%;width:370px;height:370px;transform:rotate(-27deg)}.orbit-b{width:470px;height:255px;transform:rotate(38deg);border-color:rgba(225,213,181,.15)}.planet{position:absolute;width:9px;height:9px;background:#d8c9f2;border-radius:50%;box-shadow:0 0 17px #d8c9f2}.p1{top:90px;right:100px}.p2{bottom:100px;left:80px;width:6px;height:6px;background:#e5d5b4}.p3{top:50%;right:30px;width:4px;height:4px}.hero-star{position:absolute;top:85px;left:90px;color:#e5d5b4;font-size:25px}.star2{top:auto;left:auto;bottom:90px;right:100px;color:#cbbce9}.orbit-caption{position:absolute;bottom:10px;right:10px;font-size:8px;letter-spacing:.22em;line-height:1.8;color:#9294b2;text-align:right}.home-footer{position:absolute;bottom:20px;left:7vw;right:7vw;display:flex;justify-content:space-between;color:#777c9d;font-size:8px;letter-spacing:.18em}
+.section-page{max-width:1080px;margin:auto;padding:85px 30px 100px}.section-page.narrow{max-width:800px}.section-heading{text-align:center;margin-bottom:48px}.section-heading .eyebrow{justify-content:center}.section-heading h1{font-size:clamp(52px,7vw,76px);margin:17px 0}.section-heading>p:last-child{color:#aaaec8;font-size:13px;line-height:1.8}.upload-tile{width:100%;min-height:130px;border:1px dashed rgba(201,188,234,.38);border-radius:16px;background:rgba(164,148,214,.055);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#d5c8ee;transition:.2s}.upload-tile:hover{background:rgba(164,148,214,.12);border-color:#c8b7eb}.upload-tile strong{font-size:12px;font-weight:500}.upload-tile span{font-size:10px;color:#9fa2bd}.empty-state{text-align:center;padding:65px 20px 30px;color:#a9abc5}.empty-orbit{width:68px;height:68px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;margin:0 auto 20px;color:#d8c8ed}.empty-state h3{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:400;color:#eee8f8;margin:0 0 10px}.empty-state p{font-size:12px;line-height:1.8;max-width:440px;margin:0 auto}.hint{display:block;margin-top:17px;color:#777d9d;font-size:10px}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;margin-top:28px}.memory-card{margin:0;padding:10px;background:rgba(236,230,255,.08);border:1px solid var(--line);border-radius:9px;transform:rotate(var(--tilt,0deg));transition:.25s}.memory-card:nth-child(odd){--tilt:-1deg}.memory-card:nth-child(even){--tilt:1deg}.memory-card:hover{transform:translateY(-5px) rotate(0)}.memory-card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}.memory-card figcaption{padding:10px 3px 3px;font-size:10px;color:#c5c0d8;overflow-wrap:anywhere}
+.letter-paper{background:#e9e1d3;color:#343044;padding:clamp(28px,6vw,60px);border-radius:3px;box-shadow:0 18px 70px #0005;position:relative}.paper-star{position:absolute;right:28px;top:24px;color:#9b84ba}.paper-kicker{font-size:9px;letter-spacing:.2em;color:#82738f}.letter-paper h2,.letter-modal h2{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:500;margin:27px 0 20px}.letter-paper p:not(.paper-kicker),.letter-modal p{font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.8}.paper-sign{display:block;text-align:right;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;margin-top:30px}.paper-sign span{color:#a75d83}.small-note{text-align:center;color:#8589a7;font-size:10px;margin-top:18px}.small-note code{color:#d3c5ef}
+.center{text-align:center}.reason-card{max-width:540px;margin:0 auto;border:1px solid var(--line);background:linear-gradient(145deg,rgba(164,148,214,.12),rgba(255,255,255,.025));border-radius:20px;padding:45px 30px;display:flex;align-items:center;flex-direction:column;min-height:290px;justify-content:center}.reason-number{font-size:9px;letter-spacing:.2em;color:#999bb8}.reason-heart{color:#d8bfdc;margin:24px 0 5px}.reason-card p{font-family:'Cormorant Garamond',serif;font-size:29px;line-height:1.35;max-width:410px;color:#eee8f6}.envelope-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.envelope-card{min-height:190px;border:1px solid var(--line);background:rgba(171,154,217,.07);border-radius:13px;padding:25px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;transition:.2s}.envelope-card:hover{transform:translateY(-4px);background:rgba(171,154,217,.13)}.envelope-icon{color:#d8c9ee;margin-bottom:17px}.envelope-label{font-size:8px;letter-spacing:.18em;color:#9698b6}.envelope-card strong{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:400;margin-top:8px}.open-hint{font-size:10px;color:#bdb0df;margin-top:auto;padding-top:17px}.modal-backdrop{position:fixed;inset:0;background:rgba(2,4,15,.78);backdrop-filter:blur(8px);z-index:10;display:grid;place-items:center;padding:20px}.letter-modal{max-width:520px;width:100%;background:#e9e1d3;color:#343044;padding:50px 45px;position:relative;border-radius:3px}.modal-close{position:absolute;right:15px;top:15px;background:none;border:0;color:#51475e}.note-composer{padding:24px;border:1px solid var(--line);border-radius:14px;background:rgba(171,154,217,.06);margin-bottom:25px}.note-composer label{display:block;font-size:12px;color:#d9cdee;margin-bottom:12px}.note-composer textarea{width:100%;resize:vertical;background:rgba(4,8,25,.5);border:1px solid var(--line);border-radius:9px;padding:14px;color:#f0ebfa;font:12px 'DM Sans',sans-serif;outline:none}.note-composer textarea:focus{border-color:#bca9e6}.note-composer .primary-button{margin-top:13px}.saved-notes{display:grid;gap:12px}.saved-note{padding:18px 20px;border-left:2px solid #b9a5df;background:rgba(171,154,217,.06)}.saved-note p{font-family:'Cormorant Garamond',serif;font-size:20px;margin:0 0 10px}.saved-note span{font-size:9px;color:#8f93b1}
+.site-footer{position:relative;z-index:1;min-height:62px;border-top:1px solid var(--line);padding:15px clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;color:#8588a7;font-size:8px;letter-spacing:.15em}.site-footer span:first-child{display:flex;align-items:center;gap:7px}.site-footer svg{color:#d6b9d5}.site-footer button{display:flex;align-items:center;gap:7px;border:0;background:none;color:#bdb0df;font-size:9px}.compliment-toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);z-index:2;color:#c9bfdf;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;opacity:.0;pointer-events:none;animation:toast 4s ease 1}@keyframes toast{0%,100%{opacity:0}15%,80%{opacity:.8}}
+@media(max-width:1050px){.desktop-nav{gap:12px}.nav-link{font-size:9px}.hero-art{transform:scale(.85)}}
+@media(max-width:760px){.topbar{height:66px}.desktop-nav{display:none}.mobile-menu{display:block;background:none;border:0;color:#e6dcf5}.mobile-nav{display:flex;position:absolute;z-index:6;top:66px;left:0;right:0;flex-direction:column;padding:10px 22px 18px;background:rgba(8,13,32,.97);border-bottom:1px solid var(--line)}.mobile-nav button{background:none;border:0;text-align:left;padding:13px 4px;color:#c7c2d9;border-bottom:1px solid rgba(255,255,255,.06)}.hero-page{grid-template-columns:1fr;padding:70px 27px 80px;min-height:auto}.hero-copy{margin:auto}.hero-copy h1{font-size:65px}.hero-art{height:350px;transform:scale(.75);margin-top:-10px}.home-footer{left:27px;right:27px;bottom:20px;font-size:7px}.section-page{padding:65px 22px 75px}.section-heading h1{font-size:55px}.envelope-grid{grid-template-columns:1fr}.site-footer{gap:12px;flex-wrap:wrap;justify-content:center}.site-footer span:nth-child(2){display:none}.letter-modal{padding:42px 28px}.letter-modal h2{font-size:29px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+
+
+/* =====================================
+   CINEMATIC OPENING — FOR HER, ALWAYS
+===================================== */
+
+.cinematic-intro {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 22px;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(87, 83, 143, 0.22),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      rgba(26, 39, 81, 0.45),
+      transparent 55%
+    );
+}
+
+/* Dark cinematic edges */
+
+.cinema-vignette {
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    transparent 28%,
+    rgba(2, 5, 17, 0.55) 100%
+  );
+
+  animation: cinema-vignette-in 2s ease both;
+}
+
+/* Moon entrance */
+
+.cinema-moon-wrap {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: min(76vw, 560px);
+  aspect-ratio: 1;
+
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+
+  pointer-events: none;
+
+  animation: moonrise 2.4s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+/* Glowing moon */
+
+.cinema-moon {
+  width: 150px;
+  height: 150px;
+
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+
+  color: #f0e6ce;
+
+  background: radial-gradient(
+    circle,
+    rgba(238, 226, 199, 0.24),
+    rgba(180, 168, 216, 0.055) 62%,
+    transparent 72%
+  );
+
+  filter:
+    drop-shadow(0 0 22px rgba(233, 222, 255, .5))
+    drop-shadow(0 0 65px rgba(191, 177, 237, .24));
+
+  animation: moon-breathe 5s ease-in-out 2.2s infinite;
+}
+
+/* Rotating orbital rings */
+
+.cinema-orbit {
+  position: absolute;
+  border: 1px solid rgba(212, 202, 242, .16);
+  border-radius: 50%;
+}
+
+.orbit-one {
+  inset: 7%;
+  transform: rotate(-28deg) scaleY(.76);
+  animation: orbit-turn 34s linear infinite;
+}
+
+.orbit-two {
+  inset: 18% -5%;
+  transform: rotate(35deg) scaleY(.48);
+  border-color: rgba(225, 213, 181, .17);
+  animation: orbit-turn-reverse 45s linear infinite;
+}
+
+/* Small planets */
+
+.cinema-planet {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e8d9b9;
+  box-shadow: 0 0 13px 3px rgba(232, 217, 185, .4);
+}
+
+.planet-a {
+  top: 12%;
+  right: 22%;
+}
+
+.planet-b {
+  bottom: 19%;
+  left: 16%;
+  width: 5px;
+  height: 5px;
+  background: #cbbce9;
+}
+
+.planet-c {
+  top: 54%;
+  right: 5%;
+  width: 4px;
+  height: 4px;
+}
+
+/* Text container */
+
+.cinema-copy {
+  position: relative;
+  z-index: 2;
+  margin-top: 190px;
+  max-width: 700px;
+}
+
+/* First text */
+
+.cinema-kicker {
+  font-size: 9px;
+  letter-spacing: .27em;
+  color: #c6b8e7;
+  opacity: 0;
+
+  animation: cinema-rise .9s .7s ease forwards;
+}
+
+/* Main title */
+
+.cinema-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(65px, 10vw, 112px);
+  line-height: .82;
+  letter-spacing: -.045em;
+
+  margin: 22px 0 24px;
+
+  opacity: 0;
+
+  text-shadow: 0 0 35px rgba(199, 184, 240, .13);
+
+  animation: cinema-rise 1.2s 1.1s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+.cinema-title em {
+  font-weight: 400;
+  color: #d9c9f2;
+}
+
+/* Romantic message */
+
+.cinema-line {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(19px, 2.8vw, 25px);
+  line-height: 1.45;
+  color: #d2cce2;
+
+  margin: 0;
+  opacity: 0;
+
+  animation: cinema-rise 1s 2s ease forwards;
+}
+
+/* MY KUMBHKARAN SURPRISE */
+
+.cinema-reveal {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 2.5vw, 23px);
+  color: #e8d8c8;
+
+  margin: 19px 0 0;
+
+  opacity: 0;
+  filter: blur(7px);
+
+  animation: kumbhkaran-reveal
+    1.4s 4.2s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+.cinema-reveal em {
+  font-style: italic;
+  color: #d8c3ef;
+}
+
+/* Enter button */
+
+.cinema-enter {
+  opacity: 0;
+  animation: cinema-rise .9s 5.5s ease forwards;
+}
+
+/* Footer */
+
+.cinema-signature {
+  position: absolute;
+  bottom: 30px;
+  left: 20px;
+  right: 20px;
+
+  color: #8589a9;
+  font-size: 8px;
+  letter-spacing: .25em;
+
+  opacity: 0;
+  animation: cinema-rise .8s 2.8s ease forwards;
+}
+
+/* Skip intro */
+
+.skip-intro {
+  position: absolute;
+  right: 48px;
+  bottom: 24px;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #8589a9;
+  background: none;
+  border: 0;
+
+  font-size: 9px;
+  letter-spacing: .08em;
+
+  opacity: 0;
+  animation: cinema-rise .7s 1.4s ease forwards;
+}
+
+.skip-intro:hover {
+  color: #e6dcf5;
+}
+
+/* =====================================
+   ANIMATION KEYFRAMES
+===================================== */
+
+@keyframes moonrise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -35%) scale(.62);
+    filter: blur(12px);
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes moon-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes orbit-turn {
+  to {
+    transform: rotate(332deg) scaleY(.76);
+  }
+}
+
+@keyframes orbit-turn-reverse {
+  to {
+    transform: rotate(-325deg) scaleY(.48);
+  }
+}
+
+@keyframes cinema-rise {
+  from {
+    opacity: 0;
+    transform: translateY(17px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kumbhkaran-reveal {
+  0% {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(12px);
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes cinema-vignette-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+  .cinema-moon-wrap {
+    top: 34%;
+    width: 94vw;
+  }
+
+  .cinema-moon {
+    width: 125px;
+    height: 125px;
+  }
+
+  .cinema-copy {
+    margin-top: 185px;
+  }
+
+  .cinema-title {
+    font-size: clamp(62px, 17vw, 88px);
+  }
+
+  .cinema-signature {
+    bottom: 23px;
+    font-size: 7px;
+  }
+
+  .skip-intro {
+    bottom: 48px;
+    right: 50%;
+    transform: translateX(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Accessibility: respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-moon-wrap,
+  .cinema-moon,
+  .cinema-orbit,
+  .cinema-kicker,
+  .cinema-title,
+  .cinema-line,
+  .cinema-reveal,
+  .cinema-enter,
+  .cinema-signature,
+  .skip-intro,
+  .cinema-vignette {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+
+  .cinema-copy {
+    margin-top: 190px;
+  }
+}
+
+
+/* =========================================
+   CINEMATIC INTRO — LAYOUT & MOTION REFINEMENT
+   ========================================= */
+
+.cinematic-intro {
+  min-height: 100vh;
+  min-height: 100svh;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 300px 22px 82px;
+  isolation: isolate;
+}
+
+/* Keep the moon above the text, independent of the text layout. */
+.cinematic-intro .cinema-moon-wrap {
+  position: absolute;
+  left: 50%;
+  top: 17%;
+  width: min(72vw, 340px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 1;
+  animation: moonrise 2.4s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+/* Preserve the elliptical shapes while rotating each ring. */
+.cinematic-intro .cinema-orbit {
+  position: absolute;
+  border: 1px solid rgba(212, 202, 242, .19);
+  border-radius: 50%;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.cinematic-intro .orbit-one {
+  inset: 9%;
+  animation: intro-orbit-one 38s linear infinite;
+}
+
+.cinematic-intro .orbit-two {
+  inset: 21% -7%;
+  border-color: rgba(225, 213, 181, .17);
+  animation: intro-orbit-two 52s linear infinite;
+}
+
+@keyframes intro-orbit-one {
+  from { transform: rotate(-28deg) scaleY(.76); }
+  to   { transform: rotate(332deg) scaleY(.76); }
+}
+
+@keyframes intro-orbit-two {
+  from { transform: rotate(35deg) scaleY(.48); }
+  to   { transform: rotate(-325deg) scaleY(.48); }
+}
+
+/* Keep the moon itself still and softly glowing. */
+.cinematic-intro .cinema-moon {
+  position: relative;
+  z-index: 2;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #f0e6ce;
+  background: radial-gradient(
+    circle,
+    rgba(238, 226, 199, .24),
+    rgba(180, 168, 216, .055) 62%,
+    transparent 72%
+  );
+  filter:
+    drop-shadow(0 0 22px rgba(233, 222, 255, .5))
+    drop-shadow(0 0 65px rgba(191, 177, 237, .24));
+  animation: moon-breathe 5s ease-in-out 2.2s infinite;
+}
+
+/* Planets sit on the orbital scene, not over the words. */
+.cinematic-intro .cinema-planet {
+  position: absolute;
+  z-index: 3;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e8d9b9;
+  box-shadow: 0 0 13px 3px rgba(232, 217, 185, .4);
+}
+
+.cinematic-intro .planet-a { top: 13%; right: 23%; }
+.cinematic-intro .planet-b {
+  bottom: 19%;
+  left: 17%;
+  width: 5px;
+  height: 5px;
+  background: #cbbce9;
+}
+.cinematic-intro .planet-c {
+  top: 54%;
+  right: 7%;
+  width: 4px;
+  height: 4px;
+}
+
+/* Center the complete message and keep it above the background effects. */
+.cinematic-intro .cinema-copy {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 720px);
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.cinematic-intro .cinema-kicker {
+  margin: 0 0 18px;
+  font-size: 9px;
+  letter-spacing: .27em;
+  line-height: 1.7;
+  color: #c6b8e7;
+  opacity: 0;
+  animation: cinema-rise .9s .7s ease forwards;
+}
+
+.cinematic-intro .cinema-title {
+  margin: 0 0 24px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(65px, 9vw, 108px);
+  line-height: .86;
+  letter-spacing: -.045em;
+  text-shadow: 0 0 35px rgba(199, 184, 240, .13);
+  opacity: 0;
+  animation: cinema-rise 1.2s 1.1s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+.cinematic-intro .cinema-title em {
+  color: #d9c9f2;
+  font-weight: 400;
+}
+
+.cinematic-intro .cinema-line {
+  margin: 0;
+  color: #d2cce2;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(19px, 2.5vw, 25px);
+  line-height: 1.5;
+  opacity: 0;
+  animation: cinema-rise 1s 2s ease forwards;
+}
+
+.cinematic-intro .cinema-reveal {
+  margin: 19px 0 0;
+  color: #e8d8c8;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 2.3vw, 23px);
+  opacity: 0;
+  filter: blur(7px);
+  animation: kumbhkaran-reveal 1.4s 4.2s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+.cinematic-intro .cinema-reveal em {
+  color: #d8c3ef;
+  font-style: italic;
+}
+
+.cinematic-intro .cinema-enter {
+  position: relative;
+  z-index: 4;
+  opacity: 0;
+  animation: cinema-rise .9s 5.5s ease forwards;
+}
+
+/* Occasional shooting stars, kept behind all text and moon details. */
+.cinematic-intro .shooting-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cinematic-intro .shooting-star {
+  position: absolute;
+  display: block;
+  width: 115px;
+  height: 2px;
+  border-radius: 50%;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, .9),
+    rgba(210, 190, 255, .65),
+    transparent
+  );
+  box-shadow: 0 0 9px rgba(210, 190, 255, .65);
+  transform: rotate(-35deg);
+  animation: shooting-star-move 6s ease-in-out infinite;
+}
+
+.cinematic-intro .shooting-star::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 3px rgba(255, 255, 255, .65);
+}
+
+.cinematic-intro .star-one {
+  top: 19%;
+  left: 77%;
+  animation-delay: 2s;
+  animation-duration: 6s;
+}
+
+.cinematic-intro .star-two {
+  top: 43%;
+  left: 17%;
+  animation-delay: 10s;
+  animation-duration: 6.5s;
+}
+
+.cinematic-intro .star-three {
+  top: 12%;
+  left: 43%;
+  animation-delay: 18s;
+  animation-duration: 7s;
+}
+
+@keyframes shooting-star-move {
+  0%, 12% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-35deg);
+  }
+  16% { opacity: .9; }
+  28% { opacity: .65; }
+  42%, 100% {
+    opacity: 0;
+    transform: translate(-230px, 160px) rotate(-35deg);
+  }
+}
+
+/* Keep the footer and skip control clear of the main composition. */
+.cinematic-intro .cinema-signature {
+  z-index: 3;
+  bottom: 25px;
+}
+
+.cinematic-intro .skip-intro {
+  z-index: 4;
+}
+
+/* Smaller screens: reduce the moon scene and reserve enough room for the copy. */
+@media (max-width: 600px) {
+  .cinematic-intro {
+    justify-content: center;
+    padding: 245px 20px 95px;
+  }
+
+  .cinematic-intro .cinema-moon-wrap {
+    top: 14%;
+    width: min(82vw, 285px);
+  }
+
+  .cinematic-intro .cinema-moon {
+    width: 112px;
+    height: 112px;
+  }
+
+  .cinematic-intro .cinema-title {
+    font-size: clamp(58px, 16vw, 82px);
+  }
+
+  .cinematic-intro .cinema-kicker {
+    font-size: 8px;
+    letter-spacing: .19em;
+  }
+
+  .cinematic-intro .cinema-signature {
+    bottom: 22px;
+    font-size: 7px;
+  }
+
+  .cinematic-intro .skip-intro {
+    right: 50%;
+    bottom: 48px;
+    transform: translateX(50%);
+    white-space: nowrap;
+  }
+
+  .cinematic-intro .shooting-star {
+    width: 85px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-intro .cinema-moon-wrap,
+  .cinematic-intro .cinema-moon,
+  .cinematic-intro .cinema-orbit,
+  .cinematic-intro .cinema-kicker,
+  .cinematic-intro .cinema-title,
+  .cinematic-intro .cinema-line,
+  .cinematic-intro .cinema-reveal,
+  .cinematic-intro .cinema-enter,
+  .cinematic-intro .cinema-signature,
+  .cinematic-intro .skip-intro,
+  .cinematic-intro .cinema-vignette,
+  .cinematic-intro .shooting-star {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
+
+/* HOMEPAGE MOON — CONTINUOUS ORBIT ANIMATION */
+
+.hero-art .big-orbit {
+  transform-origin: center center;
+  will-change: transform;
+  animation: home-orbit-one 32s linear infinite;
+}
+
+.hero-art .big-orbit.orbit-b {
+  animation: home-orbit-two 42s linear infinite;
+}
+
+@keyframes home-orbit-one {
+  from {
+    transform: rotate(-27deg);
+  }
+  to {
+    transform: rotate(333deg);
+  }
+}
+
+@keyframes home-orbit-two {
+  from {
+    transform: rotate(38deg);
+  }
+  to {
+    transform: rotate(-322deg);
+  }
+}
+
+/* Keep animations active unless the visitor requests reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art .big-orbit {
+    animation-play-state: running;
+  }
+}
+
+
+/* Interactive stars: preserve their launch animation even with reduced motion enabled. */
+@media (prefers-reduced-motion: reduce) {
+  .starscape .interactive-star.is-shooting {
+    animation: star-launch 1.6s ease-out forwards !important;
+  }
+  .starscape .interactive-star.is-shooting::after {
+    animation: star-trail 1.6s ease-out forwards !important;
+  }
+}
+
+
+/* FLOATING MOON + LITTLE HEARTS */
+.floating-decorations {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: #e5d9f4;
+}
+
+.floating-moon {
+  position: absolute;
+  top: 13%;
+  right: 8%;
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  color: #e9e0ce;
+  opacity: .22;
+  filter: drop-shadow(0 0 18px rgba(226, 211, 255, .55));
+  animation: gentle-moon-drift 19s ease-in-out infinite;
+}
+
+.floating-heart {
+  position: absolute;
+  color: #e9b9d2;
+  opacity: .2;
+  filter: drop-shadow(0 0 9px rgba(238, 177, 211, .45));
+  animation: gentle-heart-drift 17s ease-in-out infinite;
+}
+
+.heart-one { top: 34%; left: 7%; animation-delay: -4s; }
+.heart-two { top: 69%; right: 13%; animation-delay: -9s; }
+.heart-three { top: 82%; left: 27%; animation-delay: -13s; }
+.heart-four { top: 51%; right: 5%; animation-delay: -7s; }
+
+@keyframes gentle-moon-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-8deg); }
+  50% { transform: translate3d(-9px, 18px, 0) rotate(5deg); }
+}
+
+@keyframes gentle-heart-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(.92); }
+  50% { transform: translate3d(7px, -24px, 0) scale(1.08); }
+}
+
+@media (max-width: 600px) {
+  .floating-moon {
+    top: 10%;
+    right: 4%;
+    transform: scale(.78);
+    opacity: .16;
+  }
+  .floating-heart { opacity: .14; }
+  .heart-one { left: 3%; }
+  .heart-three { left: 18%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-moon,
+  .floating-heart { animation: none; }
+}
+
+
+/* Polished memory gallery: the uploaded state */
+.gallery-toolbar {
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  margin:26px 2px 13px; color:#aeb0c9; font-size:10px; letter-spacing:.08em;
+}
+.gallery-toolbar span:last-child { color:#777f9e; font-size:8px; letter-spacing:.16em; }
+.gallery-grid { grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:22px; }
+.memory-card {
+  display:block; width:100%; padding:9px; text-align:left; cursor:zoom-in;
+  color:inherit; background:linear-gradient(155deg,rgba(236,230,255,.105),rgba(236,230,255,.035));
+  border:1px solid rgba(201,188,234,.18); border-radius:12px; overflow:hidden;
+  transform:rotate(var(--tilt,0deg)); transition:transform .28s ease,border-color .28s ease,background .28s ease;
+}
+.memory-card:hover { transform:translateY(-6px) rotate(0); border-color:rgba(211,190,246,.48); background:rgba(164,148,214,.12); }
+.memory-image-wrap { display:block; position:relative; overflow:hidden; border-radius:7px; background:rgba(255,255,255,.04); }
+.memory-card img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; transition:transform .5s ease; }
+.memory-card:hover img { transform:scale(1.035); }
+.memory-view {
+  position:absolute; inset:auto 0 0; padding:26px 12px 11px; color:#fff;
+  font-size:10px; letter-spacing:.08em; opacity:0; transition:opacity .25s ease;
+  background:linear-gradient(transparent,rgba(5,7,20,.72));
+}
+.memory-card:hover .memory-view { opacity:1; }
+.memory-caption { display:flex; flex-direction:column; gap:5px; padding:12px 4px 5px; }
+.memory-caption strong { color:#eee8f8; font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:500; overflow-wrap:anywhere; }
+.memory-caption small { color:#8f94b2; font-size:9px; letter-spacing:.04em; }
+.memory-lightbox {
+  position:fixed; inset:0; z-index:30; display:grid; place-items:center; padding:22px;
+  background:rgba(3,5,18,.88); backdrop-filter:blur(12px);
+}
+.memory-lightbox-panel {
+  position:relative; width:min(760px,100%); max-height:90vh; overflow:auto; padding:16px;
+  text-align:center; border:1px solid rgba(211,195,241,.2); border-radius:14px;
+  background:#11152b; box-shadow:0 24px 90px rgba(0,0,0,.45);
+}
+.memory-lightbox-panel img { display:block; max-width:100%; max-height:70vh; object-fit:contain; margin:auto; border-radius:7px; }
+.memory-lightbox-panel p { margin:14px 0 4px; color:#f0eafa; font-family:'Cormorant Garamond',serif; font-size:23px; }
+.memory-lightbox-panel span { color:#9da2bf; font-size:10px; letter-spacing:.08em; }
+.memory-lightbox-close {
+  position:sticky; top:0; float:right; z-index:1; width:34px; height:34px; margin:0 0 -34px;
+  display:grid; place-items:center; border:1px solid rgba(255,255,255,.18); border-radius:50%;
+  color:#f4efff; background:rgba(7,10,25,.78); cursor:pointer;
+}
+@media (max-width:600px) {
+  .gallery-toolbar { align-items:flex-start; flex-direction:column; gap:5px; }
+  .gallery-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .memory-card { padding:7px; }
+}
+
+/* Final polish: keyboard focus, smoother surfaces and image captions */
+:focus-visible {
+  outline: 2px solid rgba(220, 204, 255, .9);
+  outline-offset: 4px;
+}
+::selection { background: rgba(191, 170, 235, .35); color: #fff; }
+.memory-card:focus-visible,
+.envelope-card:focus-visible,
+.upload-tile:focus-visible,
+.primary-button:focus-visible,
+.text-button:focus-visible {
+  outline-offset: 5px;
+}
+.memory-lightbox-panel { scrollbar-color: rgba(199,184,240,.35) transparent; }
+@media (hover: none) {
+  .memory-view { opacity: 1; }
+}
+@media (max-width: 600px) {
+  .memory-caption strong { font-size: 16px; }
+  .memory-caption small { line-height: 1.5; }
+  .memory-lightbox { padding: 12px; }
+  .memory-lightbox-panel { padding: 11px; }
+}
+
+.auth-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(ellipse, #202344, #080d20 75%);
+  color: #f3eefb;
+}
+
+.auth-card {
+  width: min(100%, 420px);
+  padding: 40px 30px;
+  text-align: center;
+  border: 1px solid rgba(210,205,244,.2);
+  border-radius: 18px;
+  background: rgba(255,255,255,.05);
+}
+
+.auth-card h1 {
+  font-family: Georgia, serif;
+  font-size: 43px;
+  font-weight: 400;
+}
+
+.auth-card h1 em {
+  color: #d8c9f2;
+}
+
+.auth-card form {
+  display: grid;
+  gap: 15px;
+  margin: 28px 0;
+}
+
+.auth-card input {
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #45445f;
+  background: #101731;
+  color: white;
+}
+
+.auth-card button {
+  padding: 14px;
+  border: 0;
+  border-radius: 30px;
+  background: #d8c9f2;
+  color: #101020;
+  cursor: pointer;
+}
+
+.auth-error {
+  color: #ffb7c5;
+}
+
+.auth-card small {
+  letter-spacing: 3px;
+}
