@@ -955,7 +955,7 @@ function AppContent() {
                 <article className="letter-paper">
                   <span className="paper-star">✦</span>
                   <p className="paper-kicker">A NOTE FOR KHUSHBU</p>
-                  <h2>To my favourite person,</h2>
+                  <h2>To my jaan,</h2>
                   <p>
                     I don't always know how to put everything into words.
                     So I've made this little corner where the words can
