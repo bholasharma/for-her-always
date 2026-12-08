@@ -79,7 +79,7 @@ const reasons = [
 const letters = [
   {
     title: "Open when you're missing me",
-    body: "Imagine I'm sitting beside you, stealing a little of your blanket and reminding you that you're loved. Until I can say it in person, let these words give you a tiny hug.",
+    body: "Remember the time when we were in train, holding hands. Also remember the bus travel, where your head was on my shoulder. ",
   },
   {
     title: "Open when you've had a difficult day",
