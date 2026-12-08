@@ -43,6 +43,37 @@ const reasons = [
   "All the little things you probably don't realise I notice.",
   "Because being yourself is already more than enough.",
   "Because, somehow, even silence feels warm with you.",
+  "Your eyes hold a thousand little stories.",
+  "You look beautiful even when you don't realise it.",
+  "You have a beauty that photographs cannot fully capture.",
+  "You look lovely even when you're being silly.",
+  "Your natural self is my favourite version of you.",
+  "No sunset has ever looked quite as beautiful as you do.",
+  "You are wonderfully, unapologetically yourself.",
+  "You have a way of making things interesting.",
+  "You care in ways people sometimes don't notice.",
+  "Your innocence makes me smile.",
+  "You are more special than you give yourself credit for.",
+  "There is nobody quite like you.",
+  "The way you talk is special to me.",
+  "Even your random messages make me happy.",
+  "I love hearing about the smallest details of your day.",
+  "Your silly side is one of my favourites.",
+  "You make me smile at my phone.",
+  "Your unexpected messages can make my entire day.",
+  "I love the little things you probably don't even notice.",
+  "Your way of expressing yourself is uniquely yours.",
+  "Even your complaints are sometimes adorable.",
+  "You make the simplest moments worth remembering.",
+  "You give me reasons to smile without knowing it.",
+  "You make my heart feel something words cannot explain.",
+  "You remind me that happiness can be found in little things.",
+  "You occupy a beautiful corner of my thoughts.",
+  "Being able to care for you is itself a beautiful feeling.",
+  "You are a combination of a thousand beautiful little things.",
+  "Your perspective makes me see things differently.",
+  "You don't need to be perfect to be precious.",
+  "You are irreplaceable in your own way."
 ];
 
 const letters = [
@@ -778,7 +809,7 @@ function AppContent() {
                 <Moon size={19} />
               </span>
               <span>
-                For Her, <i>Always.</i>
+                For you, <i>Always.</i>
               </span>
             </button>
 
